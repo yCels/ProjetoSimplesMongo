@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BiblioTech</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>BiblioTech</h1>
+    <span id="status-banco" class="pill">verificando banco…</span>
+  </header>
+
+  <main>
+    <!-- Estatísticas (Aggregation Pipeline) -->
+    <section class="painel" id="estatisticas"></section>
+
+    <div class="colunas">
+      <!-- Formulário de cadastro/edição -->
+      <section class="cartao">
+        <h2 id="titulo-form">Novo livro</h2>
+        <form id="form-livro">
+          <input type="hidden" name="livroId" />
+          <label>Título* <input name="titulo" required /></label>
+          <label>Autor* <input name="autor" required /></label>
+          <label>Ano <input name="ano" type="number" /></label>
+          <label>Gêneros (separados por vírgula) <input name="generos" placeholder="Fantasia, Aventura" /></label>
+          <label>Status
+            <select name="status">
+              <option value="quero-ler">Quero ler</option>
+              <option value="lendo">Lendo</option>
+              <option value="lido">Lido</option>
+            </select>
+          </label>
+          <label>Detalhes (JSON livre — esquema flexível)
+            <textarea name="detalhes" rows="4" placeholder='{"formato": "físico", "paginas": 300}'></textarea>
+          </label>
+          <div class="acoes">
+            <button type="submit">Salvar</button>
+            <button type="button" id="cancelar" class="secundario" hidden>Cancelar edição</button>
+          </div>
+          <p id="erro-form" class="erro"></p>
+        </form>
+      </section>
+
+      <!-- Lista de livros -->
+      <section class="lista">
+        <div class="filtros">
+          <input id="busca" placeholder="Buscar por título ou autor…" />
+          <select id="filtro-status">
+            <option value="">Todos os status</option>
+            <option value="quero-ler">Quero ler</option>
+            <option value="lendo">Lendo</option>
+            <option value="lido">Lido</option>
+          </select>
+          <select id="filtro-genero"><option value="">Todos os gêneros</option></select>
+        </div>
+        <div id="livros"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: bibliotech-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  # Interface web para visualizar o banco: http://localhost:8081
+  mongo-express:
+    image: mongo-express:1.0.2
+    container_name: bibliotech-mongo-express
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    environment:
+      ME_CONFIG_MONGODB_URL: mongodb://mongo:27017/
+      ME_CONFIG_BASICAUTH: "false"
+    depends_on:
+      - mongo
+
+volumes:
+  mongo_data:
